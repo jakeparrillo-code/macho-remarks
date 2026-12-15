@@ -50,7 +50,7 @@
       background: var(--vhs-card);
       border: 3px solid var(--neon-magenta);
       border-radius: 16px;
-      padding: 24px 18px 28px;
+      padding: 26px 18px 28px;
       box-shadow: 
         0 12px 36px rgba(0, 0, 0, 0.7),
         0 0 20px rgba(255, 0, 127, 0.25),
@@ -73,13 +73,18 @@
     /* Logo & Header */
     .logo-box {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      border: 2px solid var(--neon-cyan);
     }
     .logo-img {
-      width: 170px;
-      height: auto;
-      display: inline-block;
-      filter: drop-shadow(0 0 8px rgba(255, 234, 0, 0.35));
+      width: 100%;
+      max-height: 110px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
     }
     h1 {
       text-align: center;
@@ -456,11 +461,16 @@
   </main>
 
   <script>
+    // =========================================================================
+    // CONFIG: Update this URL every Friday at 5:00 PM when the new form opens
+    // =========================================================================
     const REMARKS_FORM_URL = "https://docs.google.com/forms/d/1ITmW6Bx0PzzkNnwalW_lW-zA2ZUh7nYlombagIqnn0A/viewform";
 
+    // Page 1 fields (entry.93990511 is Address Optional — intentionally left blank)
     const ENTRY_NAME = "entry.2060131105";
-    const ENTRY_COMMENT_P1 = "entry.93990511";
     const ENTRY_RESIDENT = "entry.1709241296";
+
+    // Page 2 & Page 3 fields
     const ENTRY_TOPIC_P2 = "entry.1038501763";
     const GENERAL_COMMENTS_VALUE = "Comments of a General Nature";
     const ENTRY_COMMENT_P3 = "entry.389005256";
@@ -513,7 +523,6 @@
       if (name) {
         url.searchParams.set(ENTRY_NAME, name);
       }
-      url.searchParams.set(ENTRY_COMMENT_P1, comment);
       url.searchParams.set(ENTRY_RESIDENT, resStatus.value);
       url.searchParams.set(ENTRY_TOPIC_P2, GENERAL_COMMENTS_VALUE);
       url.searchParams.set(ENTRY_COMMENT_P3, comment);
