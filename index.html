@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Macho Monument Movement" />
   <meta property="og:title" content="Tell the Downers Grove Council: Put Macho Man at Main Street Station" />
-  <meta property="og:description" content="Submit public rEmarks in 15 seconds. Pick a message, tap once to copy, and paste straight into the Village's official Council comment form." />
+  <meta property="og:description" content="Submit public rEmarks in 15 seconds. Pick a message, enter your name, and open the Village's official Council comment form pre-filled." />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3626'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%97%BF%3C/text%3E%3C/svg%3E" />
@@ -108,7 +108,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .pill {
       padding: 6px 11px;
@@ -130,14 +130,14 @@
       color: #fff;
     }
 
-    /* Optional Personalization Row */
+    /* Resident Details Row */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 420px) {
+    @media (max-width: 440px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
     .field label {
@@ -147,7 +147,8 @@
       color: var(--muted);
       margin-bottom: 3px;
     }
-    input[type="text"] {
+    input[type="text"],
+    select {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid var(--line);
@@ -156,7 +157,8 @@
       color: var(--ink);
       background: #fff;
     }
-    input[type="text"]:focus {
+    input[type="text"]:focus,
+    select:focus {
       outline: none;
       border-color: var(--pine);
     }
@@ -277,7 +279,7 @@
     <span class="badge">Downers Grove Village Council &bull; Public rEmarks</span>
     <h1>Put the Macho Man Statue at the North Main Street Station</h1>
     <p class="lead">
-      The Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, tweak it if you’d like, and submit it in 15 seconds.
+      The Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, add your name, and open the Village form pre-filled across pages 1–3.
     </p>
 
     <div class="window-box">
@@ -296,15 +298,18 @@
       <button type="button" class="pill" data-idx="3">Short &amp; Direct</button>
     </div>
 
-    <!-- Step 2: Optional Sign-Off -->
+    <!-- Step 2: Pre-Fill Fields -->
     <div class="grid-2">
       <div class="field">
-        <label for="resName">Your Name (optional sign-off)</label>
-        <input id="resName" type="text" placeholder="e.g., Sarah M." />
+        <label for="resName">Your Name (pre-fills Village form)</label>
+        <input id="resName" type="text" placeholder="e.g., Jake Parrillo" />
       </div>
       <div class="field">
-        <label for="resArea">Neighborhood / ZIP (optional)</label>
-        <input id="resArea" type="text" placeholder="e.g., 60515 / North Side" />
+        <label for="resStatus">Incorporated Downers Grove Resident?</label>
+        <select id="resStatus">
+          <option value="Yes" selected>Yes</option>
+          <option value="No">No</option>
+        </select>
       </div>
     </div>
 
@@ -319,11 +324,11 @@
     </div>
 
     <button type="button" class="btn-primary" id="submitLaunchBtn">
-      Copy Comment &amp; Open Village rEmarks Form &rarr;
+      Open Pre-Filled Village rEmarks Form &rarr;
     </button>
 
     <div class="status" id="statusBox">
-      Copied to your clipboard! Paste your comment into the Village form that just opened and hit Submit.
+      Opening the Village form with your comment pre-filled (and copied to your clipboard just in case)—click Next through pages 2–3 and hit Submit!
     </div>
 
     <div class="sub-actions">
@@ -342,6 +347,16 @@
     // =========================================================================
     const REMARKS_FORM_URL = "https://docs.google.com/forms/d/1ITmW6Bx0PzzkNnwalW_lW-zA2ZUh7nYlombagIqnn0A/viewform";
 
+    // Page 1 fields
+    const ENTRY_NAME = "entry.2060131105";
+    const ENTRY_COMMENT_P1 = "entry.93990511";
+    const ENTRY_RESIDENT = "entry.1709241296";
+
+    // Page 2 & Page 3 fields
+    const ENTRY_TOPIC_P2 = "entry.1038501763";
+    const GENERAL_COMMENTS_VALUE = "Comments of a General Nature";
+    const ENTRY_COMMENT_P3 = "entry.389005256";
+
     const templates = [
       "Mayor Barnett and Village Commissioners,\n\nI’m writing to voice strong support for placing the 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza rather than Fairview Avenue.\n\nThe North station renovation is a major investment in the heart of our downtown. Placing an iconic, privately funded landmark right where commuters, families, and visitors already walk will drive real foot traffic to our downtown restaurants and shops. Putting it on Fairview turns our back on the walkable core we’ve worked so hard to build.",
 
@@ -355,7 +370,7 @@
     let activeIdx = 0;
     const commentBox = document.getElementById("commentBox");
     const resName = document.getElementById("resName");
-    const resArea = document.getElementById("resArea");
+    const resStatus = document.getElementById("resStatus");
     const charCount = document.getElementById("charCount");
     const statusBox = document.getElementById("statusBox");
     const pills = document.querySelectorAll(".pill");
@@ -363,10 +378,8 @@
     function buildMessage(idx) {
       let body = templates[idx];
       const name = resName.value.trim();
-      const area = resArea.value.trim();
-      if (name || area) {
-        const sig = [name, area].filter(Boolean).join(", ");
-        body += `\n\nThank you,\n${sig}`;
+      if (name) {
+        body += `\n\nThank you,\n${name}`;
       }
       return body;
     }
@@ -382,6 +395,21 @@
       charCount.textContent = `${commentBox.value.length} chars`;
     }
 
+    function buildPrefilledUrl() {
+      const url = new URL(REMARKS_FORM_URL);
+      url.searchParams.set("usp", "pp_url");
+      const name = resName.value.trim();
+      const comment = commentBox.value;
+      if (name) {
+        url.searchParams.set(ENTRY_NAME, name);
+      }
+      url.searchParams.set(ENTRY_COMMENT_P1, comment);
+      url.searchParams.set(ENTRY_RESIDENT, resStatus.value);
+      url.searchParams.set(ENTRY_TOPIC_P2, GENERAL_COMMENTS_VALUE);
+      url.searchParams.set(ENTRY_COMMENT_P3, comment);
+      return url.toString();
+    }
+
     pills.forEach(btn => {
       btn.addEventListener("click", () => renderTemplate(Number(btn.dataset.idx)));
     });
@@ -391,7 +419,6 @@
     });
 
     resName.addEventListener("input", () => renderTemplate(activeIdx));
-    resArea.addEventListener("input", () => renderTemplate(activeIdx));
     commentBox.addEventListener("input", updateCount);
 
     async function copyComment() {
@@ -401,17 +428,19 @@
         commentBox.select();
         document.execCommand("copy");
       }
-      statusBox.classList.add("show");
     }
 
     document.getElementById("submitLaunchBtn").addEventListener("click", async () => {
       await copyComment();
-      window.open(REMARKS_FORM_URL, "_blank", "noopener");
+      statusBox.textContent = "Opening the Village form with your comment pre-filled (and copied to your clipboard just in case)—click Next through pages 2–3 and hit Submit!";
+      statusBox.classList.add("show");
+      window.open(buildPrefilledUrl(), "_blank", "noopener");
     });
 
     document.getElementById("copyOnlyBtn").addEventListener("click", async () => {
       await copyComment();
       statusBox.textContent = "Comment copied! Open the Village rEmarks form and paste it in.";
+      statusBox.classList.add("show");
     });
 
     document.getElementById("shareToolBtn").addEventListener("click", async () => {
