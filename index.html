@@ -10,105 +10,94 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Macho Monument Movement" />
   <meta property="og:title" content="Share Your Support — Macho Monument Movement" />
-  <meta property="og:description" content="We've made it easy for you to share your support with the Village Council in 15 seconds. Pick your talking point, add your name, and submit!" />
+  <meta property="og:description" content="We've made it easy for you to share your support with the Village Council in 15 seconds. Fill out the form, pick your talking point, and submit!" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171513'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23e5a920' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact, sans-serif' font-size='28' fill='%23ffea00'%3EMMM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110d1a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23ff007f' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact, sans-serif' font-size='28' fill='%23ffea00'%3EMMM%3C/text%3E%3C/svg%3E" />
 
   <style>
     :root {
-      --bg-outer: #1c1917;
-      --bg-grid: rgba(255, 255, 255, 0.035);
-      --card: #faf7f2;
-      --ink: #171513;
-      --body: #2c2825;
-      --muted: #575049;
-      --line: #cfc5b4;
-      --bronze: #8c4a19;
-      --bronze-dark: #5c2e0d;
-      --gold: #e5a920;
-      --gold-bright: #ffd43b;
-      --gold-soft: #fff6de;
-      --magenta: #d61c6c;
-      --ok-bg: #e7f6ec;
-      --ok-border: #86cfa2;
-      --ok-text: #14532d;
+      --vhs-black: #0e0a16;
+      --vhs-dark: #191426;
+      --vhs-card: #221b33;
+      --neon-magenta: #ff007f;
+      --neon-cyan: #00f0ff;
+      --neon-gold: #ffea00;
+      --neon-purple: #9d00ff;
+      --text-white: #fffdf5;
+      --text-muted: #d1c7e3;
+      --line: #4e3f73;
+      --ok: #00ff66;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-outer);
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          var(--bg-grid) 0px,
-          var(--bg-grid) 1px,
-          transparent 1px,
-          transparent 4px
-        );
-      color: var(--ink);
+      font-family: 'Impact', 'Arial Black', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--vhs-black);
+      background-image: 
+        linear-gradient(rgba(18, 12, 32, 0.95), rgba(18, 12, 32, 0.95)),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        linear-gradient(90deg, rgba(255, 0, 127, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 4px, 40px 40px, 40px 40px;
+      color: var(--text-white);
       line-height: 1.5;
-      padding: 16px 10px 44px;
+      padding: 16px 12px 40px;
       min-height: 100vh;
     }
     .wrap {
-      max-width: 560px;
+      max-width: 550px;
       margin: 0 auto;
-      background: var(--card);
-      border: 3px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px 16px 28px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      background: var(--vhs-card);
+      border: 3px solid var(--neon-magenta);
+      border-radius: 16px;
+      padding: 18px 18px 28px;
+      box-shadow: 
+        0 12px 36px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(255, 0, 127, 0.25),
+        inset 0 0 15px rgba(0, 240, 255, 0.15);
+      position: relative;
     }
 
-    /* Full-Width Logo Banner */
-    .logo-banner {
+    /* Full-Width Logo */
+    .logo-box {
       width: 100%;
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 14px;
-      overflow: hidden;
+      margin-bottom: 12px;
     }
     .logo-img {
       width: 100%;
       height: auto;
-      max-height: 120px;
-      object-fit: contain;
       display: block;
+      filter: drop-shadow(0 0 8px rgba(255, 234, 0, 0.3));
     }
-
-    /* Headline */
     h1 {
-      font-family: "Arial Black", Impact, sans-serif;
-      text-transform: uppercase;
-      font-size: clamp(1.65rem, 6.2vw, 2.2rem);
-      line-height: 1.08;
-      letter-spacing: 0.01em;
-      color: var(--ink);
       text-align: center;
-      margin-bottom: 14px;
-    }
-    h1 span {
-      color: var(--bronze);
+      font-family: 'Impact', sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(1.85rem, 6vw, 2.35rem);
+      letter-spacing: 0.02em;
+      color: var(--neon-gold);
+      text-shadow: 
+        2px 2px 0 var(--neon-magenta),
+        -1px -1px 0 var(--neon-cyan);
+      margin-bottom: 12px;
+      line-height: 1.1;
     }
 
     /* Process Explainer Box */
     .process-box {
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-left: 6px solid var(--magenta);
-      border-radius: 8px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
+      background: rgba(14, 10, 22, 0.85);
+      border: 2px dashed var(--neon-cyan);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.9rem;
     }
     .process-intro {
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 8px;
-      line-height: 1.38;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 10px;
+      line-height: 1.4;
     }
     .process-steps {
       list-style: none;
@@ -118,248 +107,263 @@
     }
     .process-steps li {
       display: flex;
-      align-items: center;
-      gap: 9px;
+      align-items: flex-start;
+      gap: 8px;
     }
     .step-num {
       flex-shrink: 0;
-      background: var(--ink);
-      color: var(--gold-bright);
-      font-family: "Arial Black", Impact, sans-serif;
+      background: var(--neon-magenta);
+      color: #fff;
+      font-family: 'Impact', sans-serif;
       font-size: 0.78rem;
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      margin-top: 1px;
     }
     .step-text {
-      color: var(--body);
-      font-weight: 600;
+      color: #e4ddf2;
     }
     .step-text strong {
-      color: var(--ink);
-      font-weight: 800;
+      color: var(--neon-gold);
     }
 
     /* Window Banner */
     .window-box {
-      background: var(--gold-soft);
-      border: 1.5px solid var(--gold);
-      border-radius: 7px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--body);
-      margin-bottom: 18px;
+      background: rgba(255, 234, 0, 0.12);
+      border: 1.5px solid var(--neon-gold);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.78rem;
+      color: var(--neon-gold);
+      margin-bottom: 16px;
       text-align: center;
     }
 
-    /* Section Labels */
+    /* Step Subheads */
     .step-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 900;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
       margin-bottom: 8px;
     }
 
-    /* High-Contrast Talking Point Pills */
+    /* High-Contrast Angle Pills */
     .pills {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .pill {
-      padding: 8px 12px;
-      border-radius: 7px;
-      border: 2px solid var(--ink);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.82rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 2px solid var(--line);
+      background: #130f1e;
+      color: #f3effb;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: all 0.15s ease;
     }
     .pill:hover {
-      background: var(--gold-soft);
-      border-color: var(--bronze);
+      border-color: var(--neon-cyan);
+      color: #fff;
     }
     .pill.active {
-      background: var(--gold-bright);
-      border-color: var(--ink);
-      color: var(--ink);
-      box-shadow: 0 3px 0 var(--ink);
-      transform: translateY(-1px);
+      background: var(--neon-magenta);
+      border-color: var(--neon-gold);
+      color: #fff;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
     }
 
-    /* Name & Residency Row */
+    /* Input Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     @media (max-width: 440px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
     .field label {
       display: block;
+      font-family: -apple-system, sans-serif;
+      font-weight: 700;
       font-size: 0.74rem;
-      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--body);
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
     input[type="text"],
     select {
       width: 100%;
-      padding: 10px 12px;
-      border: 2px solid var(--ink);
-      border-radius: 7px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--ink);
-      background: #ffffff;
+      padding: 9px 11px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #fff;
+      background: var(--vhs-dark);
+      font-family: -apple-system, sans-serif;
     }
     input[type="text"]:focus,
     select:focus {
       outline: none;
-      border-color: var(--magenta);
-      box-shadow: 0 0 0 3px rgba(214, 28, 108, 0.16);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+    }
+    select option {
+      background: var(--vhs-dark);
+      color: #fff;
     }
 
-    /* Full-View White Comment Box */
+    /* White Full-View Comment Box */
     textarea {
       width: 100%;
-      min-height: 310px;
-      padding: 14px;
-      border: 2px solid var(--ink);
+      min-height: 295px;
+      padding: 13px 14px;
+      border: 2.5px solid var(--neon-cyan);
       border-radius: 8px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.52;
+      color: #141218;
       background: #ffffff;
       resize: vertical;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     textarea:focus {
       outline: none;
-      border-color: var(--bronze);
-      box-shadow: 0 0 0 3px rgba(229, 169, 32, 0.3);
+      border-color: var(--neon-magenta);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
     }
     .textarea-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 16px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-family: -apple-system, sans-serif;
     }
     .btn-link {
       background: none;
       border: none;
-      color: var(--bronze-dark);
-      font-weight: 800;
-      font-size: 0.8rem;
+      color: var(--neon-gold);
+      font-weight: bold;
+      font-size: 0.78rem;
       cursor: pointer;
       text-decoration: underline;
+      font-family: -apple-system, sans-serif;
     }
 
-    /* Primary CTA */
+    /* Submit CTA */
     .btn-primary {
       width: 100%;
-      padding: 15px 16px;
-      border: 2px solid var(--ink);
+      padding: 14px 16px;
+      border: 2px solid var(--neon-gold);
       border-radius: 8px;
-      background: var(--gold-bright);
-      color: var(--ink);
-      font-family: "Arial Black", Impact, sans-serif;
-      font-size: 1.02rem;
+      background: linear-gradient(180deg, #ff007f 0%, #b30059 100%);
+      color: #fff;
+      font-family: 'Impact', sans-serif;
+      font-size: 1.15rem;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--ink);
-      transition: transform 0.1s ease, background 0.15s ease;
+      box-shadow: 
+        0 4px 14px rgba(255, 0, 127, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.1s ease, filter 0.15s ease;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
     }
     .btn-primary:hover {
-      background: #ffe066;
+      filter: brightness(1.15);
     }
     .btn-primary:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--ink);
+      transform: translateY(1px);
     }
     .status {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 7px;
-      background: var(--ok-bg);
-      border: 1.5px solid var(--ok-border);
-      color: var(--ok-text);
-      font-size: 0.84rem;
-      font-weight: 700;
+      border-radius: 6px;
+      background: rgba(0, 255, 102, 0.12);
+      border: 1.5px solid var(--ok);
+      color: var(--ok);
+      font-size: 0.82rem;
+      font-weight: bold;
       text-align: center;
+      font-family: -apple-system, sans-serif;
       display: none;
     }
     .status.show {
       display: block;
     }
 
-    /* Secondary Actions */
+    /* Sub Actions */
     .sub-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .btn-sec {
-      padding: 10px;
-      border-radius: 7px;
-      border: 2px solid var(--ink);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line);
+      background: var(--vhs-dark);
+      color: #f3effb;
+      font-size: 0.8rem;
+      font-weight: bold;
       cursor: pointer;
+      font-family: -apple-system, sans-serif;
     }
     .btn-sec:hover {
-      background: var(--gold-soft);
+      border-color: var(--neon-cyan);
+      color: #fff;
     }
 
     /* Footer */
     footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1.5px solid var(--line);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
       text-align: center;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: -apple-system, sans-serif;
     }
     footer a {
-      color: var(--bronze-dark);
-      font-weight: 800;
+      color: var(--neon-gold);
+      font-weight: bold;
+      text-decoration: none;
+    }
+    footer a:hover {
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="logo-banner">
-      <img src="logo.png" alt="Macho Monument Movement — Downers Grove, IL" class="logo-img" />
+    <div class="logo-box">
+      <img src="logo.png" alt="Macho Monument Movement Logo" class="logo-img" />
     </div>
 
-    <h1>Share Your <span>Support.</span></h1>
+    <h1>Share Your Support.</h1>
 
     <!-- Process Explainer Box -->
     <div class="process-box">
@@ -383,10 +387,10 @@
     </div>
 
     <div class="window-box">
-      Electronic rEmarks open <strong>Friday at 5:00 p.m.</strong> and close <strong>Tuesday at 12:00 p.m.</strong> before Council meetings.
+      Submission Window: Electronic rEmarks open Friday at 5:00 p.m. and close Tuesday at 12:00 p.m. before meetings.
     </div>
 
-    <!-- 1. Talking Points -->
+    <!-- Step 1: Talking Points -->
     <div class="step-label">
       <span>1. Select Your Talking Point</span>
       <button type="button" class="btn-link" id="shuffleBtn">Shuffle &#8635;</button>
@@ -399,7 +403,7 @@
       <button type="button" class="pill" data-idx="4">Short &amp; Direct</button>
     </div>
 
-    <!-- 2. Name & Residency -->
+    <!-- Step 2: Name & Residency -->
     <div class="grid-2">
       <div class="field">
         <label for="resName">Your Name (pre-fills form)</label>
@@ -414,13 +418,13 @@
       </div>
     </div>
 
-    <!-- 3. Review / Customize -->
+    <!-- Step 3: Review / Customize -->
     <div class="step-label">
       <span>3. Review or Customize Your Comment</span>
     </div>
     <textarea id="commentBox" aria-label="Public comment text"></textarea>
     <div class="textarea-meta">
-      <span>Adding a personal line makes Council take extra notice.</span>
+      <span>Personalized comments make the biggest impact!</span>
       <span id="charCount">0 chars</span>
     </div>
 
@@ -429,7 +433,7 @@
     </button>
 
     <div class="status" id="statusBox">
-      Opening the Village form pre-filled (and copied to your clipboard as backup)—click Next through pages 2–3 and hit Submit!
+      Form opening pre-filled (and copied to clipboard as backup)—click Next through pages 2–3 and hit Submit!
     </div>
 
     <div class="sub-actions">
@@ -443,12 +447,9 @@
   </main>
 
   <script>
-    // =========================================================================
-    // CONFIG: Update this URL every Friday at 5:00 PM when the new form opens
-    // =========================================================================
     const REMARKS_FORM_URL = "https://docs.google.com/forms/d/1ITmW6Bx0PzzkNnwalW_lW-zA2ZUh7nYlombagIqnn0A/viewform";
 
-    // Page 1 fields (entry.93990511 is Address Optional — intentionally left blank)
+    // Page 1 fields (entry.93990511 is Address Optional — intentionally omitted so it stays blank)
     const ENTRY_NAME = "entry.2060131105";
     const ENTRY_RESIDENT = "entry.1709241296";
 
@@ -533,7 +534,7 @@
 
     document.getElementById("submitLaunchBtn").addEventListener("click", async () => {
       await copyComment();
-      statusBox.textContent = "Opening the Village form pre-filled (and copied to your clipboard as backup)—click Next through pages 2–3 and hit Submit!";
+      statusBox.textContent = "Form opening pre-filled (and copied to clipboard as backup)—click Next through pages 2–3 and hit Submit!";
       statusBox.classList.add("show");
       window.open(buildPrefilledUrl(), "_blank", "noopener");
     });
