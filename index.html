@@ -3,102 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Share Your Support of the Macho Monument | Downers Grove Council rEmarks</title>
-  <meta name="description" content="Share your support of the 7-foot bronze Macho Man Randy Savage statue at the North Main Street Train Station with the Downers Grove Village Council." />
+  <title>Share Your Support | Macho Monument Movement</title>
+  <meta name="description" content="Tell the Downers Grove Village Council to place the 7-foot bronze Macho Man Randy Savage statue at the North Main Street Train Station." />
 
   <!-- Open Graph / Group Chat Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Macho Monument Movement" />
-  <meta property="og:title" content="Share Your Support of the Macho Monument" />
-  <meta property="og:description" content="Submit public rEmarks to the Downers Grove Village Council in 15 seconds. Pick your message, add your name, and open the Village form pre-filled." />
+  <meta property="og:title" content="Share Your Support — Macho Monument Movement" />
+  <meta property="og:description" content="We've made it easy for you to share your support with the Village Council in 15 seconds. Fill out the form, pick your talking point, and submit!" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161412'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23c59b47' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-weight='900' font-size='30' fill='%23c59b47'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110d1a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23ff007f' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact, sans-serif' font-size='28' fill='%23ffea00'%3EMMM%3C/text%3E%3C/svg%3E" />
 
   <style>
     :root {
-      --bg-dark: #141210;
-      --bg-elevated: #1e1b18;
-      --card: #faf7f2;
-      --card-tint: #f2ece1;
-      --ink: #171513;
-      --body: #38332e;
-      --muted: #686058;
-      --line: #d6cec0;
-      --bronze: #7a491d;
-      --bronze-dark: #4f2e10;
-      --gold: #c59b47;
-      --gold-bright: #dfb660;
-      --gold-soft: #f7efe0;
-      --ok: #1d4ed8;
-      --ok-bg: #eff6ff;
-      --ok-border: #bfdbfe;
+      --vhs-black: #0e0a16;
+      --vhs-dark: #191426;
+      --vhs-card: #221b33;
+      --neon-magenta: #ff007f;
+      --neon-cyan: #00f0ff;
+      --neon-gold: #ffea00;
+      --neon-purple: #9d00ff;
+      --text-white: #fffdf5;
+      --text-muted: #b4a8cc;
+      --line: #423563;
+      --ok: #00ff66;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at top center, #26211c 0%, var(--bg-dark) 75%);
-      color: var(--ink);
-      line-height: 1.55;
-      padding: 24px 12px 48px;
+      font-family: 'Impact', 'Arial Black', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--vhs-black);
+      background-image: 
+        linear-gradient(rgba(18, 12, 32, 0.95), rgba(18, 12, 32, 0.95)),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        linear-gradient(90deg, rgba(255, 0, 127, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 4px, 40px 40px, 40px 40px;
+      color: var(--text-white);
+      line-height: 1.5;
+      padding: 16px 12px 40px;
       min-height: 100vh;
     }
     .wrap {
-      max-width: 560px;
+      max-width: 550px;
       margin: 0 auto;
-      background: var(--card);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 26px 20px 30px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(197, 155, 71, 0.35);
+      background: var(--vhs-card);
+      border: 3px solid var(--neon-magenta);
+      border-radius: 16px;
+      padding: 24px 18px 28px;
+      box-shadow: 
+        0 12px 36px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(255, 0, 127, 0.25),
+        inset 0 0 15px rgba(0, 240, 255, 0.15);
+      position: relative;
+    }
+    .wrap::before {
+      content: "▲ PLAY  SP  0:00:15";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: bold;
+      color: var(--neon-cyan);
+      opacity: 0.75;
+      letter-spacing: 0.05em;
     }
 
-    /* Header */
-    .header-block {
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+    /* Logo & Header */
+    .logo-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .logo-img {
+      width: 170px;
+      height: auto;
+      display: inline-block;
+      filter: drop-shadow(0 0 8px rgba(255, 234, 0, 0.35));
     }
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.5rem, 5.4vw, 2rem);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 8px;
+      text-align: center;
+      font-family: 'Impact', sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(1.85rem, 6vw, 2.35rem);
+      letter-spacing: 0.02em;
+      color: var(--neon-gold);
+      text-shadow: 
+        2px 2px 0 var(--neon-magenta),
+        -1px -1px 0 var(--neon-cyan);
+      margin-bottom: 12px;
+      line-height: 1.1;
     }
-    .lead {
-      font-size: 0.95rem;
-      color: var(--body);
+
+    /* Process Explainer Box */
+    .process-box {
+      background: rgba(14, 10, 22, 0.8);
+      border: 2px dashed var(--neon-cyan);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.88rem;
+    }
+    .process-intro {
+      font-weight: bold;
+      color: var(--text-white);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .process-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .process-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      background: var(--neon-magenta);
+      color: #fff;
+      font-family: 'Impact', sans-serif;
+      font-size: 0.78rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-text {
+      color: var(--text-muted);
+    }
+    .step-text strong {
+      color: var(--neon-gold);
     }
 
     /* Window Banner */
     .window-box {
-      background: var(--gold-soft);
-      border-left: 4px solid var(--bronze);
+      background: rgba(255, 234, 0, 0.1);
+      border: 1.5px solid var(--neon-gold);
       border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      color: var(--body);
-      margin-bottom: 18px;
-    }
-    .window-box strong {
-      color: var(--ink);
+      padding: 8px 10px;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.76rem;
+      color: var(--neon-gold);
+      margin-bottom: 16px;
+      text-align: center;
     }
 
-    /* Step Headers */
+    /* Step Subheads */
     .step-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 800;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--bronze-dark);
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
       margin-bottom: 8px;
     }
 
@@ -106,32 +173,35 @@
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 14px;
     }
     .pill {
+      font-family: 'Impact', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       padding: 7px 12px;
       border-radius: 6px;
-      border: 1.5px solid var(--line);
-      background: #fff;
-      color: var(--body);
-      font-size: 0.8rem;
-      font-weight: 700;
+      border: 2px solid var(--line);
+      background: var(--vhs-dark);
+      color: var(--text-muted);
+      font-size: 0.78rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .pill:hover {
-      border-color: var(--bronze);
-      color: var(--ink);
+      border-color: var(--neon-cyan);
+      color: #fff;
     }
     .pill.active {
-      background: var(--bg-dark);
-      border-color: var(--gold);
-      color: var(--gold-bright);
-      box-shadow: 0 2px 6px rgba(20, 18, 16, 0.22);
+      background: var(--neon-magenta);
+      border-color: var(--neon-gold);
+      color: #fff;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
     }
 
-    /* Resident Details Row */
+    /* Input Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -143,84 +213,95 @@
     }
     .field label {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
     input[type="text"],
     select {
       width: 100%;
       padding: 9px 11px;
-      border: 1.5px solid var(--line);
-      border-radius: 7px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
       font-size: 0.9rem;
-      color: var(--ink);
-      background: #fff;
+      color: #fff;
+      background: var(--vhs-dark);
+      font-family: -apple-system, sans-serif;
     }
     input[type="text"]:focus,
     select:focus {
       outline: none;
-      border-color: var(--bronze);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+    }
+    select option {
+      background: var(--vhs-dark);
+      color: #fff;
     }
 
-    /* Editable Comment Box */
+    /* Comment Box */
     textarea {
       width: 100%;
-      min-height: 185px;
-      padding: 12px 13px;
-      border: 2px solid var(--bronze);
+      min-height: 165px;
+      padding: 12px;
+      border: 2px solid var(--line);
       border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--ink);
-      background: #fff;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: #fff;
+      background: var(--vhs-dark);
       resize: vertical;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     textarea:focus {
       outline: none;
-      border-color: var(--bg-dark);
-      box-shadow: 0 0 0 3px rgba(197, 155, 71, 0.25);
+      border-color: var(--neon-magenta);
+      box-shadow: 0 0 8px rgba(255, 0, 127, 0.35);
     }
     .textarea-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--text-muted);
       margin-bottom: 14px;
+      font-family: -apple-system, sans-serif;
     }
     .btn-link {
       background: none;
       border: none;
-      color: var(--bronze);
-      font-weight: 800;
-      font-size: 0.78rem;
+      color: var(--neon-gold);
+      font-weight: bold;
+      font-size: 0.76rem;
       cursor: pointer;
       text-decoration: underline;
+      font-family: -apple-system, sans-serif;
     }
 
-    /* Primary CTA */
+    /* Submit CTA */
     .btn-primary {
       width: 100%;
       padding: 14px 16px;
-      border: 2px solid var(--gold);
+      border: 2px solid var(--neon-gold);
       border-radius: 8px;
-      background: linear-gradient(180deg, #26221e 0%, var(--bg-dark) 100%);
-      color: var(--gold-bright);
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #ff007f 0%, #b30059 100%);
+      color: #fff;
+      font-family: 'Impact', sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(20, 18, 16, 0.28);
+      box-shadow: 
+        0 4px 14px rgba(255, 0, 127, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
       transition: transform 0.1s ease, filter 0.15s ease;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
     }
     .btn-primary:hover {
-      filter: brightness(1.12);
+      filter: brightness(1.15);
     }
     .btn-primary:active {
       transform: translateY(1px);
@@ -228,20 +309,21 @@
     .status {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 7px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: var(--bronze-dark);
-      font-size: 0.84rem;
-      font-weight: 700;
+      border-radius: 6px;
+      background: rgba(0, 255, 102, 0.12);
+      border: 1.5px solid var(--ok);
+      color: var(--ok);
+      font-size: 0.82rem;
+      font-weight: bold;
       text-align: center;
+      font-family: -apple-system, sans-serif;
       display: none;
     }
     .status.show {
       display: block;
     }
 
-    /* Secondary Copy-Only + Share Row */
+    /* Sub Actions */
     .sub-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -250,31 +332,33 @@
     }
     .btn-sec {
       padding: 9px 10px;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1.5px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 700;
+      background: var(--vhs-dark);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: bold;
       cursor: pointer;
+      font-family: -apple-system, sans-serif;
     }
     .btn-sec:hover {
-      border-color: var(--bronze);
-      background: var(--card-tint);
+      border-color: var(--neon-cyan);
+      color: #fff;
     }
 
     /* Footer */
     footer {
-      margin-top: 22px;
-      padding-top: 14px;
+      margin-top: 20px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: -apple-system, sans-serif;
     }
     footer a {
-      color: var(--bronze);
-      font-weight: 800;
+      color: var(--neon-gold);
+      font-weight: bold;
       text-decoration: none;
     }
     footer a:hover {
@@ -284,21 +368,41 @@
 </head>
 <body>
   <main class="wrap">
-    <header class="header-block">
-      <h1>Share Your Support of the Macho Monument.</h1>
-      <p class="lead">
-        The Downers Grove Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, add your name, and open the Village form pre-filled in 15 seconds.
-      </p>
-    </header>
-
-    <div class="window-box">
-      <strong>Submission Window:</strong> Electronic rEmarks open <strong>Friday at 5:00 p.m.</strong> before each Council meeting and close <strong>Tuesday at 12:00 p.m.</strong>
+    <div class="logo-box">
+      <img src="logo.png" alt="Macho Monument Movement Logo" class="logo-img" />
     </div>
 
-    <!-- Step 1: Pick Angle -->
+    <h1>Share Your Support.</h1>
+
+    <!-- Process Explainer Box -->
+    <div class="process-box">
+      <p class="process-intro">
+        We've made it easy for you to share your support with the Village Council. Fill out the form below:
+      </p>
+      <ul class="process-steps">
+        <li>
+          <span class="step-num">1</span>
+          <span class="step-text">Select your <strong>talking point</strong></span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span class="step-text">Add your <strong>name</strong> and contact info</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span class="step-text">Review or <strong>customize</strong> your comment</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="window-box">
+      Submission Window: Electronic rEmarks open Friday at 5:00 p.m. and close Tuesday at 12:00 p.m. before meetings.
+    </div>
+
+    <!-- Step 1: Talking Points -->
     <div class="step-label">
-      <span>1. Choose your talking point</span>
-      <button type="button" class="btn-link" id="shuffleBtn">Shuffle message &#8635;</button>
+      <span>1. Select Your Talking Point</span>
+      <button type="button" class="btn-link" id="shuffleBtn">Shuffle &#8635;</button>
     </div>
     <div class="pills" id="pillRow">
       <button type="button" class="pill active" data-idx="0">Tourism &amp; Economic Impact</button>
@@ -308,10 +412,10 @@
       <button type="button" class="pill" data-idx="4">Short &amp; Direct</button>
     </div>
 
-    <!-- Step 2: Pre-Fill Fields -->
+    <!-- Step 2: Name & Residency -->
     <div class="grid-2">
       <div class="field">
-        <label for="resName">Your Name (pre-fills Village form)</label>
+        <label for="resName">Your Name (pre-fills form)</label>
         <input id="resName" type="text" placeholder="e.g., Jake Parrillo" />
       </div>
       <div class="field">
@@ -323,13 +427,13 @@
       </div>
     </div>
 
-    <!-- Step 3: Edit & Submit -->
+    <!-- Step 3: Review / Customize -->
     <div class="step-label">
-      <span>2. Review or customize your comment</span>
+      <span>2. Review or Customize Your Comment</span>
     </div>
     <textarea id="commentBox" aria-label="Public comment text"></textarea>
     <div class="textarea-meta">
-      <span>Tip: Personalizing one sentence makes Council take extra notice.</span>
+      <span>Personalized comments make the biggest impact!</span>
       <span id="charCount">0 chars</span>
     </div>
 
@@ -338,49 +442,38 @@
     </button>
 
     <div class="status" id="statusBox">
-      Opening the Village form with your comment pre-filled (and copied to your clipboard just in case)—click Next through pages 2–3 and hit Submit!
+      Form opening pre-filled (and copied to clipboard as backup)—click Next through pages 2–3 and hit Submit!
     </div>
 
     <div class="sub-actions">
       <button type="button" class="btn-sec" id="copyOnlyBtn">Copy Text Only</button>
-      <button type="button" class="btn-sec" id="shareToolBtn">Text This to a Neighbor</button>
+      <button type="button" class="btn-sec" id="shareToolBtn">Share with Neighbors</button>
     </div>
 
     <footer>
-      A civic action tool from the <a href="https://machomonument.com" target="_blank" rel="noopener">Macho Monument Movement</a> in Downers Grove, IL.
+      A civic action tool from the <a href="https://machomonument.com" target="_blank" rel="noopener">Macho Monument Movement</a> &bull; Downers Grove, IL
     </footer>
   </main>
 
   <script>
-    // =========================================================================
-    // CONFIG: Update this URL every Friday at 5:00 PM when the new form opens
-    // =========================================================================
     const REMARKS_FORM_URL = "https://docs.google.com/forms/d/1ITmW6Bx0PzzkNnwalW_lW-zA2ZUh7nYlombagIqnn0A/viewform";
 
-    // Page 1 fields
     const ENTRY_NAME = "entry.2060131105";
     const ENTRY_COMMENT_P1 = "entry.93990511";
     const ENTRY_RESIDENT = "entry.1709241296";
-
-    // Page 2 & Page 3 fields
     const ENTRY_TOPIC_P2 = "entry.1038501763";
     const GENERAL_COMMENTS_VALUE = "Comments of a General Nature";
     const ENTRY_COMMENT_P3 = "entry.389005256";
 
     const templates = [
-      // 0. Tourism and economic impact
       "Mayor Barnett and Village Commissioners,\n\nI’m writing to urge the Village Council to place the 7-foot bronze Randy “Macho Man” Savage statue downtown at the North Main Street Train Station.\n\nIconic public landmarks—like the Bronze Fonz in Milwaukee or the Rocky statue in Philadelphia—only generate real cultural tourism and visitor spending when they sit in a vibrant, walkable downtown. Placing this privately funded statue at Main Street Station will draw fans and visitors directly into our downtown core, boosting sales tax revenue and supporting local businesses.",
 
-      // 1. Downtown foot traffic
       "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy Savage statue at the North Main Street Train Station in downtown Downers Grove.\n\nA landmark of this scale will generate steady new foot traffic from commuters, families, and visitors looking to take a photo and spend time in our downtown—translating directly into higher revenues for our local restaurants, coffee shops, and retail stores. Tucked away on Fairview Avenue, we lose that everyday economic lift.",
 
-      // 2. North side train station
       "Mayor Barnett and Village Commissioners,\n\nThank you for your work on the North Main Street Train Station project. As the Village finalizes plans for the surrounding public space, the North side train station is clearly the right place for the Randy “Macho Man” Savage statue.\n\nMain Street Station is the front door to Downers Grove, with the visibility, commuter flow, and walkable plaza needed to showcase a 7-foot bronze monument properly—rather than isolating it on Fairview Avenue.",
 
-      // 3. Hometown pride
       "Mayor Barnett and Village Commissioners,\n\nAs a Downers Grove resident, I’m proud to see our community honor Downers Grove North Class of 1971 alumnus Randy Poffo (“Macho Man” Randy Savage) with a 7-foot bronze statue in 2027.\n\nTo truly celebrate our hometown pride, the statue belongs at the North Main Street Train Station in the heart of Downers Grove—giving residents, alumni, and visitors an accessible, welcoming place to gather.",
 
-      // 4. Short and direct
       "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza in downtown Downers Grove rather than Fairview Avenue. Main Street Station has the foot traffic, visibility, and walkable downtown restaurants and shops needed to make this privately funded landmark a true win for our community."
     ];
 
@@ -449,7 +542,7 @@
 
     document.getElementById("submitLaunchBtn").addEventListener("click", async () => {
       await copyComment();
-      statusBox.textContent = "Opening the Village form with your comment pre-filled (and copied to your clipboard just in case)—click Next through pages 2–3 and hit Submit!";
+      statusBox.textContent = "Form opening pre-filled (and copied to clipboard as backup)—click Next through pages 2–3 and hit Submit!";
       statusBox.classList.add("show");
       window.open(buildPrefilledUrl(), "_blank", "noopener");
     });
@@ -465,7 +558,7 @@
       const text = `Take 15 seconds to tell the Downers Grove Village Council to put the Macho Man statue at the North Main Street Train Station:\n\n${shareUrl}`;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Share Your Support of the Macho Monument", text });
+          await navigator.share({ title: "Share Your Support — Macho Monument Movement", text });
           return;
         } catch {}
       }
