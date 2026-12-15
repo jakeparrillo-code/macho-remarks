@@ -3,83 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Submit Council rEmarks | Macho Monument Movement</title>
-  <meta name="description" content="Tell the Downers Grove Village Council to place the 7-foot bronze Macho Man Randy Savage statue at the North Main Street Train Station." />
+  <title>Share Your Support of the Macho Monument | Downers Grove Council rEmarks</title>
+  <meta name="description" content="Share your support of the 7-foot bronze Macho Man Randy Savage statue at the North Main Street Train Station with the Downers Grove Village Council." />
 
   <!-- Open Graph / Group Chat Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Macho Monument Movement" />
-  <meta property="og:title" content="Tell the Downers Grove Council: Put Macho Man at Main Street Station" />
-  <meta property="og:description" content="Submit public rEmarks in 15 seconds. Pick a message, enter your name, and open the Village's official Council comment form pre-filled." />
+  <meta property="og:title" content="Share Your Support of the Macho Monument" />
+  <meta property="og:description" content="Submit public rEmarks to the Downers Grove Village Council in 15 seconds. Pick your message, add your name, and open the Village form pre-filled." />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3626'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%97%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161412'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23c59b47' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-weight='900' font-size='30' fill='%23c59b47'%3EM%3C/text%3E%3C/svg%3E" />
 
   <style>
     :root {
-      --bg: #f4efe6;
-      --card: #fffdf9;
-      --ink: #1c1917;
-      --body: #3f3a36;
-      --muted: #6b645e;
-      --line: #dcd3c4;
-      --pine: #1b3626;
-      --pine-hover: #13271b;
-      --gold: #c88a1e;
-      --gold-soft: #fbf3e1;
-      --bronze: #8c4a19;
-      --ok: #1e5631;
+      --bg-dark: #141210;
+      --bg-elevated: #1e1b18;
+      --card: #faf7f2;
+      --card-tint: #f2ece1;
+      --ink: #171513;
+      --body: #38332e;
+      --muted: #686058;
+      --line: #d6cec0;
+      --bronze: #7a491d;
+      --bronze-dark: #4f2e10;
+      --gold: #c59b47;
+      --gold-bright: #dfb660;
+      --gold-soft: #f7efe0;
+      --ok: #1d4ed8;
+      --ok-bg: #eff6ff;
+      --ok-border: #bfdbfe;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at top center, #26211c 0%, var(--bg-dark) 75%);
       color: var(--ink);
-      line-height: 1.5;
-      padding: 20px 12px 44px;
+      line-height: 1.55;
+      padding: 24px 12px 48px;
+      min-height: 100vh;
     }
     .wrap {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       background: var(--card);
-      border: 2px solid var(--pine);
-      border-radius: 16px;
-      padding: 22px 18px 28px;
-      box-shadow: 0 10px 28px rgba(27, 54, 38, 0.12);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 26px 20px 30px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(197, 155, 71, 0.35);
     }
 
     /* Header */
-    .badge {
-      display: inline-block;
-      background: var(--gold-soft);
-      border: 1.5px solid var(--gold);
-      color: var(--bronze);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .header-block {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.42rem, 5.2vw, 1.85rem);
-      line-height: 1.18;
-      color: var(--pine);
+      font-size: clamp(1.5rem, 5.4vw, 2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
       margin-bottom: 8px;
     }
     .lead {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--body);
-      margin-bottom: 14px;
     }
 
     /* Window Banner */
     .window-box {
       background: var(--gold-soft);
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
+      border-left: 4px solid var(--bronze);
+      border-radius: 6px;
       padding: 10px 12px;
       font-size: 0.82rem;
       color: var(--body);
@@ -95,47 +94,49 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--pine);
-      margin-bottom: 6px;
+      letter-spacing: 0.07em;
+      color: var(--bronze-dark);
+      margin-bottom: 8px;
     }
 
     /* Angle Pills */
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 16px;
     }
     .pill {
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: 6px;
       border: 1.5px solid var(--line);
       background: #fff;
       color: var(--body);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .pill:hover {
-      border-color: var(--pine);
+      border-color: var(--bronze);
+      color: var(--ink);
     }
     .pill.active {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: #fff;
+      background: var(--bg-dark);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 2px 6px rgba(20, 18, 16, 0.22);
     }
 
     /* Resident Details Row */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     @media (max-width: 440px) {
       .grid-2 { grid-template-columns: 1fr; }
@@ -143,16 +144,18 @@
     .field label {
       display: block;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     input[type="text"],
     select {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid var(--line);
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 0.9rem;
       color: var(--ink);
       background: #fff;
@@ -160,19 +163,19 @@
     input[type="text"]:focus,
     select:focus {
       outline: none;
-      border-color: var(--pine);
+      border-color: var(--bronze);
     }
 
     /* Editable Comment Box */
     textarea {
       width: 100%;
-      min-height: 175px;
-      padding: 12px;
-      border: 2px solid var(--pine);
-      border-radius: 10px;
+      min-height: 185px;
+      padding: 12px 13px;
+      border: 2px solid var(--bronze);
+      border-radius: 8px;
       font-family: inherit;
       font-size: 0.92rem;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--ink);
       background: #fff;
       resize: vertical;
@@ -180,7 +183,8 @@
     }
     textarea:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(27, 54, 38, 0.14);
+      border-color: var(--bg-dark);
+      box-shadow: 0 0 0 3px rgba(197, 155, 71, 0.25);
     }
     .textarea-meta {
       display: flex;
@@ -204,18 +208,19 @@
     .btn-primary {
       width: 100%;
       padding: 14px 16px;
-      border: none;
-      border-radius: 10px;
-      background: var(--pine);
-      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #26221e 0%, var(--bg-dark) 100%);
+      color: var(--gold-bright);
       font-size: 1rem;
       font-weight: 800;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(27, 54, 38, 0.25);
-      transition: background 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 4px 14px rgba(20, 18, 16, 0.28);
+      transition: transform 0.1s ease, filter 0.15s ease;
     }
     .btn-primary:hover {
-      background: var(--pine-hover);
+      filter: brightness(1.12);
     }
     .btn-primary:active {
       transform: translateY(1px);
@@ -223,10 +228,10 @@
     .status {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
-      background: #eaf4ee;
-      border: 1px solid #b7d7c2;
-      color: var(--ok);
+      border-radius: 7px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--bronze-dark);
       font-size: 0.84rem;
       font-weight: 700;
       text-align: center;
@@ -245,7 +250,7 @@
     }
     .btn-sec {
       padding: 9px 10px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 1.5px solid var(--line);
       background: #fff;
       color: var(--ink);
@@ -254,33 +259,37 @@
       cursor: pointer;
     }
     .btn-sec:hover {
-      border-color: var(--pine);
-      background: #faf7f0;
+      border-color: var(--bronze);
+      background: var(--card-tint);
     }
 
     /* Footer */
     footer {
       margin-top: 22px;
       padding-top: 14px;
-      border-top: 1px dashed var(--line);
+      border-top: 1px solid var(--line);
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
     }
     footer a {
       color: var(--bronze);
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <span class="badge">Downers Grove Village Council &bull; Public rEmarks</span>
-    <h1>Put the Macho Man Statue at the North Main Street Station</h1>
-    <p class="lead">
-      The Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, add your name, and open the Village form pre-filled across pages 1–3.
-    </p>
+    <header class="header-block">
+      <h1>Share Your Support of the Macho Monument.</h1>
+      <p class="lead">
+        The Downers Grove Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, add your name, and open the Village form pre-filled in 15 seconds.
+      </p>
+    </header>
 
     <div class="window-box">
       <strong>Submission Window:</strong> Electronic rEmarks open <strong>Friday at 5:00 p.m.</strong> before each Council meeting and close <strong>Tuesday at 12:00 p.m.</strong>
@@ -292,10 +301,11 @@
       <button type="button" class="btn-link" id="shuffleBtn">Shuffle message &#8635;</button>
     </div>
     <div class="pills" id="pillRow">
-      <button type="button" class="pill active" data-idx="0">Downtown Foot Traffic</button>
-      <button type="button" class="pill" data-idx="1">North Station Plaza</button>
-      <button type="button" class="pill" data-idx="2">Hometown Pride (DGN '71)</button>
-      <button type="button" class="pill" data-idx="3">Short &amp; Direct</button>
+      <button type="button" class="pill active" data-idx="0">Tourism &amp; Economic Impact</button>
+      <button type="button" class="pill" data-idx="1">Downtown Foot Traffic</button>
+      <button type="button" class="pill" data-idx="2">North Side Train Station</button>
+      <button type="button" class="pill" data-idx="3">Hometown Pride</button>
+      <button type="button" class="pill" data-idx="4">Short &amp; Direct</button>
     </div>
 
     <!-- Step 2: Pre-Fill Fields -->
@@ -358,13 +368,20 @@
     const ENTRY_COMMENT_P3 = "entry.389005256";
 
     const templates = [
-      "Mayor Barnett and Village Commissioners,\n\nI’m writing to voice strong support for placing the 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza rather than Fairview Avenue.\n\nThe North station renovation is a major investment in the heart of our downtown. Placing an iconic, privately funded landmark right where commuters, families, and visitors already walk will drive real foot traffic to our downtown restaurants and shops. Putting it on Fairview turns our back on the walkable core we’ve worked so hard to build.",
+      // 0. Tourism and economic impact
+      "Mayor Barnett and Village Commissioners,\n\nI’m writing to urge the Village Council to place the 7-foot bronze Randy “Macho Man” Savage statue downtown at the North Main Street Train Station.\n\nIconic public landmarks—like the Bronze Fonz in Milwaukee or the Rocky statue in Philadelphia—only generate real cultural tourism and visitor spending when they sit in a vibrant, walkable downtown. Placing this privately funded statue at Main Street Station will draw fans and visitors directly into our downtown core, boosting sales tax revenue and supporting local businesses.",
 
-      "Mayor Barnett and Village Commissioners,\n\nThank you for your work on the North Main Street Train Station project. As the Village plans the surrounding public space, I urge you to locate the Randy Savage bronze statue at the North Main Street Station plaza.\n\nPublic landmarks only generate tourism and civic energy when they sit in a vibrant, walkable downtown—just like the Bronze Fonz in Milwaukee or the Rocky statue in Philadelphia. Main Street Station is the natural front door to Downers Grove.",
+      // 1. Downtown foot traffic
+      "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy Savage statue at the North Main Street Train Station in downtown Downers Grove.\n\nA landmark of this scale will generate steady new foot traffic from commuters, families, and visitors looking to take a photo and spend time in our downtown—translating directly into higher revenues for our local restaurants, coffee shops, and retail stores. Tucked away on Fairview Avenue, we lose that everyday economic lift.",
 
-      "Mayor Barnett and Village Commissioners,\n\nAs a Downers Grove resident, I’m excited to see our community honor Downers Grove North Class of 1971 alumnus Randy Poffo (“Macho Man” Randy Savage) with a 7-foot bronze statue in 2027.\n\nTo truly celebrate our hometown pride, the statue belongs at the North Main Street Train Station in downtown Downers Grove—not tucked away on Fairview Avenue. Placing it at Main Street Station gives residents and visitors an accessible, welcoming spot to gather and support local businesses.",
+      // 2. North side train station
+      "Mayor Barnett and Village Commissioners,\n\nThank you for your work on the North Main Street Train Station project. As the Village finalizes plans for the surrounding public space, the North side train station is clearly the right place for the Randy “Macho Man” Savage statue.\n\nMain Street Station is the front door to Downers Grove, with the visibility, commuter flow, and walkable plaza needed to showcase a 7-foot bronze monument properly—rather than isolating it on Fairview Avenue.",
 
-      "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza in downtown Downers Grove rather than Fairview Avenue. Main Street Station has the foot traffic, visibility, and walkable downtown businesses needed to make this privately funded landmark a true asset for our community."
+      // 3. Hometown pride
+      "Mayor Barnett and Village Commissioners,\n\nAs a Downers Grove resident, I’m proud to see our community honor Downers Grove North Class of 1971 alumnus Randy Poffo (“Macho Man” Randy Savage) with a 7-foot bronze statue in 2027.\n\nTo truly celebrate our hometown pride, the statue belongs at the North Main Street Train Station in the heart of Downers Grove—giving residents, alumni, and visitors an accessible, welcoming place to gather.",
+
+      // 4. Short and direct
+      "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza in downtown Downers Grove rather than Fairview Avenue. Main Street Station has the foot traffic, visibility, and walkable downtown restaurants and shops needed to make this privately funded landmark a true win for our community."
     ];
 
     let activeIdx = 0;
@@ -448,7 +465,7 @@
       const text = `Take 15 seconds to tell the Downers Grove Village Council to put the Macho Man statue at the North Main Street Train Station:\n\n${shareUrl}`;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Submit Council rEmarks — Macho Monument", text });
+          await navigator.share({ title: "Share Your Support of the Macho Monument", text });
           return;
         } catch {}
       }
