@@ -210,4 +210,226 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(27, 54, 38, 0.25);
-      transition:
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: var(--pine-hover);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eaf4ee;
+      border: 1px solid #b7d7c2;
+      color: var(--ok);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+    .status.show {
+      display: block;
+    }
+
+    /* Secondary Copy-Only + Share Row */
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-sec {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sec:hover {
+      border-color: var(--pine);
+      background: #faf7f0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--bronze);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">Downers Grove Village Council &bull; Public rEmarks</span>
+    <h1>Put the Macho Man Statue at the North Main Street Station</h1>
+    <p class="lead">
+      The Village Council reads electronic <strong>rEmarks</strong> before every meeting. Pick a message below, tweak it if you’d like, and submit it in 15 seconds.
+    </p>
+
+    <div class="window-box">
+      <strong>Submission Window:</strong> Electronic rEmarks open <strong>Friday at 5:00 p.m.</strong> before each Council meeting and close <strong>Tuesday at 12:00 p.m.</strong>
+    </div>
+
+    <!-- Step 1: Pick Angle -->
+    <div class="step-label">
+      <span>1. Choose your talking point</span>
+      <button type="button" class="btn-link" id="shuffleBtn">Shuffle message &#8635;</button>
+    </div>
+    <div class="pills" id="pillRow">
+      <button type="button" class="pill active" data-idx="0">Downtown Foot Traffic</button>
+      <button type="button" class="pill" data-idx="1">North Station Plaza</button>
+      <button type="button" class="pill" data-idx="2">Hometown Pride (DGN '71)</button>
+      <button type="button" class="pill" data-idx="3">Short &amp; Direct</button>
+    </div>
+
+    <!-- Step 2: Optional Sign-Off -->
+    <div class="grid-2">
+      <div class="field">
+        <label for="resName">Your Name (optional sign-off)</label>
+        <input id="resName" type="text" placeholder="e.g., Sarah M." />
+      </div>
+      <div class="field">
+        <label for="resArea">Neighborhood / ZIP (optional)</label>
+        <input id="resArea" type="text" placeholder="e.g., 60515 / North Side" />
+      </div>
+    </div>
+
+    <!-- Step 3: Edit & Submit -->
+    <div class="step-label">
+      <span>2. Review or customize your comment</span>
+    </div>
+    <textarea id="commentBox" aria-label="Public comment text"></textarea>
+    <div class="textarea-meta">
+      <span>Tip: Personalizing one sentence makes Council take extra notice.</span>
+      <span id="charCount">0 chars</span>
+    </div>
+
+    <button type="button" class="btn-primary" id="submitLaunchBtn">
+      Copy Comment &amp; Open Village rEmarks Form &rarr;
+    </button>
+
+    <div class="status" id="statusBox">
+      Copied to your clipboard! Paste your comment into the Village form that just opened and hit Submit.
+    </div>
+
+    <div class="sub-actions">
+      <button type="button" class="btn-sec" id="copyOnlyBtn">Copy Text Only</button>
+      <button type="button" class="btn-sec" id="shareToolBtn">Text This to a Neighbor</button>
+    </div>
+
+    <footer>
+      A civic action tool from the <a href="https://machomonument.com" target="_blank" rel="noopener">Macho Monument Movement</a> in Downers Grove, IL.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIG: Update this URL every Friday at 5:00 PM when the new form opens
+    // =========================================================================
+    const REMARKS_FORM_URL = "https://docs.google.com/forms/d/1ITmW6Bx0PzzkNnwalW_lW-zA2ZUh7nYlombagIqnn0A/viewform";
+
+    const templates = [
+      "Mayor Barnett and Village Commissioners,\n\nI’m writing to voice strong support for placing the 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza rather than Fairview Avenue.\n\nThe North station renovation is a major investment in the heart of our downtown. Placing an iconic, privately funded landmark right where commuters, families, and visitors already walk will drive real foot traffic to our downtown restaurants and shops. Putting it on Fairview turns our back on the walkable core we’ve worked so hard to build.",
+
+      "Mayor Barnett and Village Commissioners,\n\nThank you for your work on the North Main Street Train Station project. As the Village plans the surrounding public space, I urge you to locate the Randy Savage bronze statue at the North Main Street Station plaza.\n\nPublic landmarks only generate tourism and civic energy when they sit in a vibrant, walkable downtown—just like the Bronze Fonz in Milwaukee or the Rocky statue in Philadelphia. Main Street Station is the natural front door to Downers Grove.",
+
+      "Mayor Barnett and Village Commissioners,\n\nAs a Downers Grove resident, I’m excited to see our community honor Downers Grove North Class of 1971 alumnus Randy Poffo (“Macho Man” Randy Savage) with a 7-foot bronze statue in 2027.\n\nTo truly celebrate our hometown pride, the statue belongs at the North Main Street Train Station in downtown Downers Grove—not tucked away on Fairview Avenue. Placing it at Main Street Station gives residents and visitors an accessible, welcoming spot to gather and support local businesses.",
+
+      "Mayor Barnett and Village Commissioners,\n\nPlease place the proposed 7-foot bronze Randy “Macho Man” Savage statue at the North Main Street Train Station plaza in downtown Downers Grove rather than Fairview Avenue. Main Street Station has the foot traffic, visibility, and walkable downtown businesses needed to make this privately funded landmark a true asset for our community."
+    ];
+
+    let activeIdx = 0;
+    const commentBox = document.getElementById("commentBox");
+    const resName = document.getElementById("resName");
+    const resArea = document.getElementById("resArea");
+    const charCount = document.getElementById("charCount");
+    const statusBox = document.getElementById("statusBox");
+    const pills = document.querySelectorAll(".pill");
+
+    function buildMessage(idx) {
+      let body = templates[idx];
+      const name = resName.value.trim();
+      const area = resArea.value.trim();
+      if (name || area) {
+        const sig = [name, area].filter(Boolean).join(", ");
+        body += `\n\nThank you,\n${sig}`;
+      }
+      return body;
+    }
+
+    function renderTemplate(idx) {
+      activeIdx = idx;
+      pills.forEach(p => p.classList.toggle("active", Number(p.dataset.idx) === idx));
+      commentBox.value = buildMessage(idx);
+      updateCount();
+    }
+
+    function updateCount() {
+      charCount.textContent = `${commentBox.value.length} chars`;
+    }
+
+    pills.forEach(btn => {
+      btn.addEventListener("click", () => renderTemplate(Number(btn.dataset.idx)));
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      renderTemplate((activeIdx + 1) % templates.length);
+    });
+
+    resName.addEventListener("input", () => renderTemplate(activeIdx));
+    resArea.addEventListener("input", () => renderTemplate(activeIdx));
+    commentBox.addEventListener("input", updateCount);
+
+    async function copyComment() {
+      try {
+        await navigator.clipboard.writeText(commentBox.value);
+      } catch {
+        commentBox.select();
+        document.execCommand("copy");
+      }
+      statusBox.classList.add("show");
+    }
+
+    document.getElementById("submitLaunchBtn").addEventListener("click", async () => {
+      await copyComment();
+      window.open(REMARKS_FORM_URL, "_blank", "noopener");
+    });
+
+    document.getElementById("copyOnlyBtn").addEventListener("click", async () => {
+      await copyComment();
+      statusBox.textContent = "Comment copied! Open the Village rEmarks form and paste it in.";
+    });
+
+    document.getElementById("shareToolBtn").addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      const text = `Take 15 seconds to tell the Downers Grove Village Council to put the Macho Man statue at the North Main Street Train Station:\n\n${shareUrl}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Submit Council rEmarks — Macho Monument", text });
+          return;
+        } catch {}
+      }
+      await navigator.clipboard.writeText(text);
+      statusBox.textContent = "Link copied — paste it into your Downers Grove group chat!";
+      statusBox.classList.add("show");
+    });
+
+    // Initialize default template
+    renderTemplate(0);
+  </script>
+</body>
+</html>
